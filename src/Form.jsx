@@ -1,5 +1,25 @@
 import { Component } from 'react';
-import Car from './Car'
+import styled from 'styled-components';
+import Car from './Car';
+import './myCss.css'
+
+const Title = styled.h1 `
+  color: red;
+  font-size: 80px;
+
+`
+const Button = styled.button `
+  background-color: black;
+  color: white;
+  padding: 12px 13px;
+  font-size: 15px;
+
+`
+
+// const redTitle = {
+//   fontSize: "50px",
+//    color: "red"
+// }
 
 class Form extends Component {
 
@@ -40,10 +60,21 @@ class Form extends Component {
   }
 
   render () {
+
+    // const myClass = this.props.head ? "blue" : "red";
+
     return (
       <div>
         <Car color={this.state.color} height="400"/>
-        <h1>Commentaire</h1>
+
+        <Title >Commentaire </Title>
+
+
+       {/* <p className={`${myClass}  bigFont`}>Je suis rouge ou bleu</p>  CAS CSS INLINE*/}
+       <p>Je suis rouge ou bleu</p>
+
+
+
         <form action="" onSubmit={this.handleSubmitForm}>
           <div>
             <label>Pseudo</label>
@@ -71,6 +102,7 @@ class Form extends Component {
 
 
           <button>Valider</button>
+          <Button>Valider 2</Button>
         </form>
       </div>
     )
